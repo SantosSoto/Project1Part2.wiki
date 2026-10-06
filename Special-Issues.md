@@ -12,5 +12,13 @@ Your $0.023 per GB-month statement should also say that this is a common S3 Stan
 
 
 ## SPECIAL ISSUE 2
+### When you reboot or redeploy your EC2 instance you may have a different ip address. This is because there was not a specified private IP address chosen/set in the settings and one of the available addresses was assigned to it automatically. This can be remedied by specifying the ip address when launching the instance, or at least specifying the range of addresses in your subnet. In an unprofessional setting this would be fine, but for professional work and actual deployment, you shouldn’t have this happen. You can use an elastic IP address for this. An elastic IP address can be allocated to your AWS account and will incur charges whether you use it or not. This IP will not change over time and will be yours until you release it. The pricing is different for these. For our free tier AWS accounts we’ll have 750 hours of use for free for the first 12 months. After that we will be charged roughly $0.005 per hour of the instance running with an elastic IP address. The estimate is around $3.60 per month. It’s inexpensive but we only have around $100 of free money to use before dipping into our own funds. This is of course for an elastic public IP that is reachable from the public, otherwise it’d be a huge waste of money. This can be done on the AWS Learner lab however the funds will be deducted from your account the same way, whether it is in use or idle. It’d be a good idea to release the elastic IP when you’re no longer using it. We again ran this part through ChatGPT to check our understanding and here is what it said about this section:
+An EC2 reboot is different from stopping and starting the instance.
+An automatically assigned public IPv4 address can change after a stop/start cycle.
+The private IPv4 address and network interface normally persist when the instance is stopped. However, terminating the instance and creating a new one can result in a different private IP. Amazon Elastic Compute Cloud
+Specifying a subnet range does not guarantee one permanent address. You would need to assign a specific private IP or preserve the network interface.
+An Elastic IP is static and is appropriate when the instance needs a permanent public IPv4 address. Amazon Elastic Compute Cloud
+The current public IPv4 charge is $0.005 per hour, or approximately $3.65 per month for 730 hours. AWS charges both in-use and idle public IPv4 addresses. aws.amazon.com
+The Free Tier wording should say “750 hours per month for the first 12 months for eligible accounts,” not simply 750 total hours.
 
 
